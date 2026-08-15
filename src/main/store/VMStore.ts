@@ -4,6 +4,7 @@ import { app } from 'electron'
 import { v4 as uuidv4 } from 'uuid'
 import type { VirtualMachine, GuestConfig, VMState } from '../../shared/types'
 import { OS_DISPLAY_NAMES } from '../../shared/osProfiles'
+import { CapabilityDetector } from '../capabilities/CapabilityDetector'
 
 function getStorePath(): string {
   return path.join(app.getPath('userData'), 'vms.json')
@@ -33,10 +34,14 @@ export class VMStore {
                  || config.guestOS
                  || 'New VM'
 
+    // macOS VMs created on non-Apple hosts are marked unsupported
+    const caps    = CapabilityDetector.getCapabilities()
+    const initial = caps.guestOS[config.osFamily]?.supported ? 'stopped' : 'unsupported'
+
     const vm: VirtualMachine = {
       id:        uuidv4(),
       name,
-      state:     'stopped',
+      state:     initial as VMState,
       config,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),

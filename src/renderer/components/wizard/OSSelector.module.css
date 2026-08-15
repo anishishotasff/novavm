@@ -129,6 +129,12 @@
 
 .tileDisabled { opacity:.4; cursor:not-allowed; }
 
+.tileMacUnavail {
+  border-color: rgba(245,166,35,.2) !important;
+  opacity: 0.85;
+}
+.tileMacUnavail:hover { border-color: rgba(245,166,35,.4) !important; background: rgba(245,166,35,.04) !important; }
+
 .tileIconWrap { flex-shrink:0; }
 
 .tileBody { display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; }
@@ -144,21 +150,36 @@
   color: var(--text-3);
 }
 
+.unavailBadge {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  background: rgba(245,166,35,.12);
+  color: var(--yellow);
+  border: 1px solid rgba(245,166,35,.25);
+  border-radius: 100px;
+}
+
 /* ── macOS notice ── */
 .macosNotice {
   display: flex;
   align-items: flex-start;
   gap: var(--s3);
   padding: var(--s4);
-  background: rgba(229,83,75,.07);
-  border: 1px solid rgba(229,83,75,.2);
+  background: rgba(245,166,35,.07);
+  border: 1px solid rgba(245,166,35,.2);
   border-radius: var(--r3);
-  color: var(--red);
+  color: var(--yellow);
   font-size: 13px;
 }
 .macosNotice svg { flex-shrink:0; margin-top:2px; }
-.macosNotice strong { display:block; font-size:13.5px; margin-bottom:4px; }
-.macosNotice p { color:var(--text-3); font-size:12px; margin-top:3px; line-height:1.45; }
+.macosNotice strong { display:block; font-size:13.5px; margin-bottom:5px; color: var(--yellow); }
+.macosNotice p { color:var(--text-3); font-size:12px; margin-top:4px; line-height:1.5; }
 
 /* ── Sub picker ── */
 .subPicker {

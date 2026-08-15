@@ -12,7 +12,7 @@ interface Props {
 const OS_TILES: { family: OSFamily; label: string; sublabel: string }[] = [
   { family: 'windows', label: 'Windows',  sublabel: 'Windows 10 / 11 / Server' },
   { family: 'linux',   label: 'Linux',    sublabel: 'Ubuntu, Debian, Fedora, Arch, and more' },
-  { family: 'macos',   label: 'macOS',    sublabel: 'Apple Silicon hosts only' },
+  { family: 'macos',   label: 'macOS',    sublabel: 'Requires Apple Silicon host' },
   { family: 'other',   label: 'Other',    sublabel: 'FreeBSD, BSD, other compatible OS' },
 ]
 
@@ -20,12 +20,21 @@ export function OSSelector({ capabilities, onSelect }: Props) {
   const [selected,       setSelected]       = useState<OSFamily | null>(null)
   const [linuxDistro,    setLinuxDistro]    = useState<GuestOSVersion>('ubuntu')
   const [windowsVersion, setWindowsVersion] = useState<GuestOSVersion>('windows-11')
+  const [macVersion,     setMacVersion]     = useState<GuestOSVersion>('macos-sonoma')
   const [isoPath,        setIsoPath]        = useState('')
   const [detecting,      setDetecting]      = useState(false)
   const [detection,      setDetection]      = useState<{ ok: boolean; msg: string } | null>(null)
 
-  function isSupported(f: OSFamily) { return capabilities?.guestOS[f]?.supported ?? true }
-  function unsupportedReason(f: OSFamily) { return capabilities?.guestOS[f]?.reason ?? '' }
+  function isSupported(f: OSFamily): boolean {
+    if (!capabilities) return true
+    // macOS is always "selectable" — user can create the config even if host doesn't support it
+    // The console will show correctly when moved to an Apple host
+    return capabilities.guestOS[f]?.supported ?? true
+  }
+
+  function unsupportedReason(f: OSFamily): string {
+    return capabilities?.guestOS[f]?.reason ?? ''
+  }
 
   async function handleBrowse() {
     const path = await window.novavm.dialog.openIso()
@@ -38,6 +47,7 @@ export function OSSelector({ capabilities, onSelect }: Props) {
         setSelected(r.osFamily)
         if (r.osFamily === 'linux')   setLinuxDistro(r.osVersion)
         if (r.osFamily === 'windows') setWindowsVersion(r.osVersion)
+        if (r.osFamily === 'macos')   setMacVersion(r.osVersion)
         setDetection({ ok: true, msg: `Detected: ${r.displayName ?? r.distribution ?? 'Unknown'} · ${r.architecture ?? 'x86_64'}` })
       } else {
         setDetection({ ok: false, msg: 'Could not identify this ISO. Select the OS manually below.' })
@@ -52,13 +62,16 @@ export function OSSelector({ capabilities, onSelect }: Props) {
     const version: GuestOSVersion =
       selected === 'linux'   ? linuxDistro :
       selected === 'windows' ? windowsVersion :
-      selected === 'macos'   ? 'macos-sonoma' : 'other'
+      selected === 'macos'   ? macVersion : 'other'
     onSelect(selected, version, isoPath || undefined)
   }
 
+  const macUnavailable = selected === 'macos' && !isSupported('macos')
+
   return (
     <div className={styles.root}>
-      {/* ── ISO drop zone ── */}
+
+      {/* ── ISO picker ── */}
       <div className={styles.isoSection}>
         <div className={styles.isoLabel}>Installation Media (ISO)</div>
         <div className={styles.isoRow}>
@@ -111,38 +124,36 @@ export function OSSelector({ capabilities, onSelect }: Props) {
           {OS_TILES.map(({ family, label, sublabel }) => {
             const supported = isSupported(family)
             const active    = selected === family
+            const showUnavailableBadge = !supported && family === 'macos'
             return (
               <button
                 key={family}
                 role="radio"
                 aria-checked={active}
-                aria-disabled={!supported}
-                className={`${styles.tile} ${active ? styles.tileActive : ''} ${!supported ? styles.tileDisabled : ''}`}
-                onClick={() => supported && setSelected(family)}
-                title={!supported ? unsupportedReason(family) : undefined}
+                className={[
+                  styles.tile,
+                  active ? styles.tileActive : '',
+                  showUnavailableBadge ? styles.tileMacUnavail : '',
+                ].join(' ')}
+                onClick={() => setSelected(family)}
               >
                 <div className={styles.tileIconWrap}>
                   <OSIcon family={family} size={32} />
                 </div>
                 <div className={styles.tileBody}>
                   <span className={styles.tileLabel}>{label}</span>
-                  <span className={styles.tileSub}>
-                    {!supported ? 'Not available on this host' : sublabel}
-                  </span>
+                  <span className={styles.tileSub}>{sublabel}</span>
                 </div>
+                {showUnavailableBadge && (
+                  <span className={styles.unavailBadge} aria-label="Not available on this host">
+                    Not available on this host
+                  </span>
+                )}
                 {active && (
                   <span className={styles.tileCheck} aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                       <circle cx="7" cy="7" r="7" fill="var(--accent)"/>
                       <path d="M3.5 7l2.5 2.5 4-4.5" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </span>
-                )}
-                {!supported && (
-                  <span className={styles.tileLock} aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                      <rect x="2" y="5.5" width="8" height="5.5" rx="1.5" stroke="currentColor" strokeWidth="1.2"/>
-                      <path d="M3.5 5.5V4a2.5 2.5 0 015 0v1.5" stroke="currentColor" strokeWidth="1.2"/>
                     </svg>
                   </span>
                 )}
@@ -152,33 +163,53 @@ export function OSSelector({ capabilities, onSelect }: Props) {
         </div>
       </div>
 
-      {/* ── macOS notice ── */}
-      {selected === 'macos' && !isSupported('macos') && (
+      {/* ── macOS unavailable notice (shown when selected + not supported) ── */}
+      {macUnavailable && (
         <div className={styles.macosNotice} role="alert">
-          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-            <circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor" strokeWidth="1.3"/>
-            <path d="M7.5 5v4M7.5 10.5v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.5" stroke="var(--yellow)" strokeWidth="1.3"/>
+            <path d="M8 5v4M8 10.5v.5" stroke="var(--yellow)" strokeWidth="1.5" strokeLinecap="round"/>
           </svg>
           <div>
-            <strong>macOS Virtualization Unavailable</strong>
-            <p>NovaVM cannot legally or technically virtualize macOS on this host. NovaVM does not bypass Apple hardware requirements or licensing restrictions.</p>
+            <strong>macOS — Limited Support</strong>
             <p>{unsupportedReason('macos')}</p>
+            <p>You can still create a macOS VM configuration. It will be marked as "requires Apple host" in your library. NovaVM does not bypass Apple licensing or hardware requirements.</p>
+          </div>
+        </div>
+      )}
+
+      {/* ── macOS version picker ── */}
+      {selected === 'macos' && (
+        <div className={styles.subPicker}>
+          <div className={styles.subPickerLabel}>macOS Version</div>
+          <div className={styles.distroGrid} role="radiogroup" aria-label="macOS version">
+            {([
+              { id: 'macos-sonoma'   as GuestOSVersion, label: 'macOS Sonoma',   desc: 'macOS 14 (latest)' },
+              { id: 'macos-ventura'  as GuestOSVersion, label: 'macOS Ventura',  desc: 'macOS 13' },
+              { id: 'macos-monterey' as GuestOSVersion, label: 'macOS Monterey', desc: 'macOS 12' },
+            ]).map((v) => (
+              <label key={v.id}
+                className={`${styles.distroItem} ${macVersion === v.id ? styles.distroActive : ''}`}>
+                <input type="radio" name="macos-version" value={v.id}
+                  checked={macVersion === v.id} onChange={() => setMacVersion(v.id)} className="sr-only"/>
+                <span className={styles.distroName}>{v.label}</span>
+                <span className={styles.distroDesc}>{v.desc}</span>
+              </label>
+            ))}
           </div>
         </div>
       )}
 
       {/* ── Linux distro picker ── */}
-      {selected === 'linux' && isSupported('linux') && (
+      {selected === 'linux' && (
         <div className={styles.subPicker}>
           <div className={styles.subPickerLabel}>Linux Distribution</div>
           <div className={styles.distroGrid} role="radiogroup" aria-label="Linux distribution">
             {LINUX_DISTROS.map((d: typeof LINUX_DISTROS[number]) => (
-              <label
-                key={d.id}
-                className={`${styles.distroItem} ${linuxDistro === d.id ? styles.distroActive : ''}`}
-              >
+              <label key={d.id}
+                className={`${styles.distroItem} ${linuxDistro === d.id ? styles.distroActive : ''}`}>
                 <input type="radio" name="linux-distro" value={d.id}
-                  checked={linuxDistro === d.id} onChange={() => setLinuxDistro(d.id)} className="sr-only" />
+                  checked={linuxDistro === d.id} onChange={() => setLinuxDistro(d.id)} className="sr-only"/>
                 <span className={styles.distroName}>{d.label}</span>
                 <span className={styles.distroDesc}>{d.description}</span>
               </label>
@@ -188,17 +219,15 @@ export function OSSelector({ capabilities, onSelect }: Props) {
       )}
 
       {/* ── Windows version picker ── */}
-      {selected === 'windows' && isSupported('windows') && (
+      {selected === 'windows' && (
         <div className={styles.subPicker}>
           <div className={styles.subPickerLabel}>Windows Version</div>
           <div className={styles.distroGrid} role="radiogroup" aria-label="Windows version">
             {WINDOWS_VERSIONS.map((v: typeof WINDOWS_VERSIONS[number]) => (
-              <label
-                key={v.id}
-                className={`${styles.distroItem} ${windowsVersion === v.id ? styles.distroActive : ''}`}
-              >
+              <label key={v.id}
+                className={`${styles.distroItem} ${windowsVersion === v.id ? styles.distroActive : ''}`}>
                 <input type="radio" name="windows-version" value={v.id}
-                  checked={windowsVersion === v.id} onChange={() => setWindowsVersion(v.id)} className="sr-only" />
+                  checked={windowsVersion === v.id} onChange={() => setWindowsVersion(v.id)} className="sr-only"/>
                 <span className={styles.distroName}>{v.label}</span>
                 <span className={styles.distroDesc}>{v.description}</span>
               </label>
@@ -211,7 +240,7 @@ export function OSSelector({ capabilities, onSelect }: Props) {
       <div className={styles.footer}>
         <button
           className={styles.continueBtn}
-          disabled={!selected || !isSupported(selected ?? 'other')}
+          disabled={!selected}
           onClick={handleContinue}
         >
           Continue — Configure Hardware

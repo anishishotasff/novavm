@@ -10,13 +10,14 @@ import { openConsole, closeConsole, focusConsole } from './console/VMConsole'
 let mainWindow: BrowserWindow | null = null
 
 function createWindow() {
+  const isMac = process.platform === 'darwin'
   mainWindow = new BrowserWindow({
     width:           1280,
     height:          820,
     minWidth:        1024,
     minHeight:       640,
     backgroundColor: '#111318',
-    titleBarStyle:   'hiddenInset',
+    ...(isMac ? { titleBarStyle: 'hiddenInset' } : { frame: true }),
     webPreferences: {
       preload:          path.join(__dirname, 'preload.js'),
       contextIsolation: true,
