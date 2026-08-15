@@ -1,0 +1,118 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  animation: fadeIn .18s ease;
+}
+
+/* ── Top bar ── */
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4) var(--s6);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-3);
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: var(--r2);
+  border: 1px solid var(--border);
+  transition: background .1s, color .1s;
+}
+.backBtn:hover { background:var(--surface-3); color:var(--text-2); }
+
+.pageTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -.02em;
+}
+
+/* ── Stepper ── */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: var(--s4) var(--s6);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  opacity: .45;
+  transition: opacity .2s;
+}
+.stepActive { opacity: 1; }
+.stepDone   { opacity: .7; }
+
+.stepBubble {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border-2);
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+.stepActive .stepBubble {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.stepDone .stepBubble {
+  background: var(--green-dim);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.stepLabel { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.stepDesc  { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+
+.stepConnector {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  margin: 0 var(--s3);
+  min-width: 20px;
+}
+.stepConnectorDone { background: var(--green); opacity:.4; }
+
+/* ── Error ── */
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s4) var(--s6) 0;
+  padding: var(--s3) var(--s4);
+  background: var(--red-dim);
+  border: 1px solid rgba(229,83,75,.25);
+  border-radius: var(--r3);
+  font-size: 13px;
+  color: var(--red);
+}
+
+/* ── Content ── */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s6);
+}

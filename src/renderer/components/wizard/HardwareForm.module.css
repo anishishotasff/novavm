@@ -1,0 +1,199 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  max-width: 680px;
+}
+
+/* ── Name section ── */
+.nameSection {
+  padding: var(--s4) var(--s5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r4);
+}
+
+/* ── Section blocks ── */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r4);
+  overflow: hidden;
+}
+
+.sectionTitle {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-3);
+  padding: 10px var(--s5) 10px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4);
+  padding: var(--s4) var(--s5);
+}
+
+/* ── Field ── */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* ── Numeric field ── */
+.numericField {
+  display: flex;
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r2);
+  overflow: hidden;
+  height: 34px;
+}
+
+.numBtn {
+  width: 32px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-3);
+  background: var(--surface-3);
+  border: none;
+  cursor: pointer;
+  transition: background .1s, color .1s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.numBtn:hover { background: var(--surface-hover); color: var(--text-2); }
+
+.numInput {
+  flex: 1;
+  border: none !important;
+  background: transparent !important;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  box-shadow: none !important;
+  padding: 0 4px;
+  width: 0;
+  min-width: 0;
+}
+.numInput::-webkit-inner-spin-button,
+.numInput::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+/* ── Security toggles ── */
+.securityRow {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--s5);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: normal;
+  margin-bottom: 0;
+  color: var(--text);
+}
+.toggle:last-child { border-bottom: none; }
+.toggleDisabled { opacity: .5; cursor: not-allowed; }
+
+.toggleInfo { flex: 1; display:flex; flex-direction:column; gap:2px; }
+
+.toggleName { font-size:13px; font-weight:600; color:var(--text); }
+.toggleDesc { font-size:11.5px; color:var(--text-3); }
+
+.toggleSwitch {
+  width: 36px;
+  height: 20px;
+  border-radius: 100px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-2);
+  position: relative;
+  flex-shrink: 0;
+  transition: background .15s, border-color .15s;
+}
+.toggleOn { background: var(--accent) !important; border-color: var(--accent) !important; }
+
+.toggleKnob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-3);
+  transition: transform .15s, background .15s;
+}
+.toggleOn .toggleKnob { transform: translateX(16px); background: #fff; }
+
+.unavailBadge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  background: var(--surface-3);
+  color: var(--text-3);
+  border-radius: 100px;
+  letter-spacing: .02em;
+}
+
+/* ── Footer ── */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--s2);
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: var(--r2);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  transition: background .12s;
+}
+.backBtn:hover { background:var(--surface-3); color:var(--text); }
+
+.nextBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--r3);
+  font-size: 13.5px;
+  font-weight: 600;
+  border: none;
+  transition: background .12s, transform .06s;
+}
+.nextBtn:hover { background: var(--accent-light); }
+.nextBtn:active { transform: scale(.97); }

@@ -1,0 +1,355 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  animation: fadeIn .18s ease;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4) var(--s6);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-3);
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: var(--r2);
+  border: 1px solid var(--border);
+  transition: background .1s, color .1s;
+}
+.backBtn:hover { background: var(--surface-3); color: var(--text-2); }
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  flex: 1;
+}
+
+.newSnapBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--r2);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background .12s;
+  border: none;
+}
+.newSnapBtn:hover { background: var(--accent-light); }
+
+/* ── Error ── */
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s4) var(--s6) 0;
+  padding: var(--s3) var(--s4);
+  background: var(--red-dim);
+  border: 1px solid rgba(229,83,75,.25);
+  border-radius: var(--r3);
+  font-size: 13px;
+  color: var(--red);
+}
+.dismissBtn {
+  margin-left: auto;
+  font-size: 16px;
+  color: var(--red);
+  line-height: 1;
+  opacity: .7;
+  background: none;
+  padding: 0 4px;
+}
+.dismissBtn:hover { opacity: 1; }
+
+/* ── Create form ── */
+.createForm {
+  margin: var(--s4) var(--s6) 0;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r4);
+  padding: var(--s4) var(--s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  animation: fadeIn .15s ease;
+}
+
+.createFormTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.createRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+
+.createField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.createActions {
+  display: flex;
+  gap: var(--s2);
+  justify-content: flex-end;
+}
+
+/* ── Running note ── */
+.runningNote {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s4) var(--s6) 0;
+  padding: var(--s3) var(--s4);
+  background: var(--yellow-dim);
+  border: 1px solid rgba(245,166,35,.2);
+  border-radius: var(--r3);
+  font-size: 12px;
+  color: var(--yellow);
+}
+
+/* ── Body ── */
+.body {
+  flex: 1;
+  padding: var(--s5) var(--s6) var(--s8);
+  overflow-y: auto;
+}
+
+/* ── Empty ── */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3);
+  padding: var(--s10);
+  text-align: center;
+}
+.emptyTitle { font-size: 16px; font-weight: 600; color: var(--text); }
+.emptyText  { font-size: 13px; color: var(--text-3); max-width: 360px; line-height: 1.5; }
+
+/* ── Snapshot list ── */
+.snapList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.snapItem {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  padding: var(--s4) var(--s5);
+  transition: border-color .12s;
+}
+.snapItem:hover { border-color: var(--border-2); }
+
+.snapIcon {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-dim);
+  border-radius: var(--r2);
+  flex-shrink: 0;
+}
+
+.snapInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.snapName {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.snapDesc {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.snapMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  font-size: 11.5px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+.snapStateBadge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  background: var(--surface-3);
+  border-radius: 100px;
+  text-transform: capitalize;
+  letter-spacing: .02em;
+}
+
+.snapActions {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-shrink: 0;
+}
+
+.restoreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: var(--accent-dim);
+  color: var(--accent-light);
+  border: 1px solid rgba(91,127,255,.2);
+  border-radius: var(--r2);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .12s;
+}
+.restoreBtn:hover:not(:disabled) { background: rgba(91,127,255,.18); }
+.restoreBtn:disabled { opacity:.4; cursor:not-allowed; }
+
+.deleteSnapBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px; height: 30px;
+  background: transparent;
+  color: var(--text-3);
+  border: 1px solid transparent;
+  border-radius: var(--r2);
+  transition: background .1s, color .1s;
+}
+.deleteSnapBtn:hover:not(:disabled) { background: var(--red-dim); color: var(--red); border-color: rgba(229,83,75,.2); }
+.deleteSnapBtn:disabled { opacity:.4; cursor:not-allowed; }
+
+/* ── Buttons ── */
+.cancelBtn {
+  padding: 7px 14px;
+  border-radius: var(--r2);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  transition: background .12s;
+}
+.cancelBtn:hover:not(:disabled) { background: var(--surface-3); }
+.cancelBtn:disabled { opacity:.4; cursor:not-allowed; }
+
+.saveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: var(--r2);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  transition: background .12s;
+}
+.saveBtn:hover:not(:disabled) { background: var(--accent-light); }
+.saveBtn:disabled { opacity:.4; cursor:not-allowed; }
+
+.dangerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: var(--r2);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid rgba(229,83,75,.25);
+  transition: background .12s;
+}
+.dangerBtn:hover:not(:disabled) { background: rgba(229,83,75,.2); }
+.dangerBtn:disabled { opacity:.4; cursor:not-allowed; }
+
+.btnSpin {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border: 2px solid rgba(255,255,255,.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+/* ── Confirm overlay ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  animation: fadeIn .15s ease;
+}
+
+.dialog {
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r4);
+  padding: var(--s6);
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  box-shadow: var(--shadow-lg);
+}
+
+.dialogTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dialogBody {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.dialogActions {
+  display: flex;
+  gap: var(--s2);
+  justify-content: flex-end;
+}
+
+.notFound {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: var(--s4); height: 100%; text-align: center;
+}

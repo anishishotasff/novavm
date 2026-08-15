@@ -1,0 +1,56 @@
+{
+  "appId": "com.novavm.app",
+  "productName": "NovaVM",
+  "copyright": "Copyright © 2026 NovaVM",
+  "directories": {
+    "output": "release",
+    "buildResources": "assets"
+  },
+  "files": [
+    "dist/**/*",
+    "package.json"
+  ],
+  "extraResources": [],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "assets/icon.ico",
+    "requestedExecutionLevel": "asInvoker"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "allowElevation": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "NovaVM",
+    "installerIcon": "assets/icon.ico",
+    "uninstallerIcon": "assets/icon.ico",
+    "installerHeaderIcon": "assets/icon.ico",
+    "deleteAppDataOnUninstall": false,
+    "displayLanguageSelector": false
+  },
+  "portable": {
+    "artifactName": "NovaVM-Portable-${version}.exe"
+  },
+  "mac": {
+    "target": [{ "target": "dmg", "arch": ["universal"] }],
+    "icon": "assets/icon.icns",
+    "category": "public.app-category.utilities",
+    "darkModeSupport": true
+  },
+  "linux": {
+    "target": [{ "target": "AppImage", "arch": ["x64"] }],
+    "icon": "assets/icon.png",
+    "category": "Utility"
+  },
+  "publish": null
+}

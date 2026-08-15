@@ -1,0 +1,106 @@
+.bar {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 0 var(--s4);
+  gap: var(--s3);
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+  z-index: 100;
+  position: relative;
+}
+
+.dragLeft { width: 68px; flex-shrink: 0; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  -webkit-app-region: no-drag;
+  user-select: none;
+}
+
+.brandName {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.backendTag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 1px 7px;
+  letter-spacing: .02em;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  -webkit-app-region: no-drag;
+  margin-left: var(--s3);
+}
+
+.toolBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--r2);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background .12s, color .12s;
+}
+.toolBtn:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); }
+.toolBtn:disabled { opacity:.4; cursor:not-allowed; }
+
+.newVm {
+  background: var(--accent-dim);
+  color: var(--accent-light);
+  border-color: rgba(91,127,255,0.2);
+}
+.newVm:hover:not(:disabled) { background: rgba(91,127,255,0.18); }
+
+.miniSpin {
+  display: inline-block;
+  width: 11px; height: 11px;
+  border: 1.5px solid rgba(255,255,255,.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+.dragFill { flex: 1; }
+
+.hostPill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 3px 10px;
+  -webkit-app-region: no-drag;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.hostDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}

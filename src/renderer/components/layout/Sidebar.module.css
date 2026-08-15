@@ -1,0 +1,150 @@
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ── Top nav ── */
+.topNav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s3) var(--s3) var(--s2);
+  border-bottom: 1px solid var(--border);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 7px 10px;
+  border-radius: var(--r2);
+  text-decoration: none;
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background .1s, color .1s;
+}
+.navItem:hover { background: var(--surface-2); color: var(--text); }
+.navActive {
+  background: var(--accent-dim) !important;
+  color: var(--accent-light) !important;
+}
+
+.navIcon {
+  display: flex;
+  align-items: center;
+  opacity: .8;
+}
+
+/* ── VM section ── */
+.vmSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--s3) 0 0;
+}
+
+.vmHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--s4) var(--s2);
+}
+
+.vmHeaderLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.addBtn {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  background: transparent;
+  transition: background .1s, color .1s;
+}
+.addBtn:hover { background: var(--surface-3); color: var(--text-2); }
+
+.vmEmpty {
+  padding: var(--s3) var(--s4);
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.vmList {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  padding: 0 var(--s2) var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.vmItem {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 7px 8px;
+  border-radius: var(--r2);
+  text-decoration: none;
+  color: var(--text-2);
+  transition: background .1s, color .1s;
+  cursor: pointer;
+}
+.vmItem:hover { background: var(--surface-2); color: var(--text); }
+.vmActive {
+  background: var(--surface-3) !important;
+  color: var(--text) !important;
+}
+
+.vmOsIcon { display:flex; align-items:center; flex-shrink:0; opacity:.85; }
+
+.vmInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.vmName {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vmMeta {
+  font-size: 10.5px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* ── State dots ── */
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dotGreen  { background: var(--green); animation: pulse-dot 2s ease infinite; }
+.dotYellow { background: var(--yellow); }
+.dotRed    { background: var(--red); }
+.dotGray   { background: var(--surface-3); border: 1px solid var(--border-2); }

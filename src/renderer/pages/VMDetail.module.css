@@ -1,0 +1,376 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  animation: fadeIn .18s ease;
+}
+
+/* ── Hero bar ── */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s5) var(--s6);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.heroLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  min-width: 0;
+}
+
+.heroIcon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r4);
+  flex-shrink: 0;
+}
+
+.heroInfo { display:flex; flex-direction:column; gap:6px; min-width:0; }
+
+.vmName {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heroMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.heroDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.heroSpec {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* State badges */
+.stateBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 100px;
+  letter-spacing: .02em;
+}
+.stateRunning  { background:var(--green-dim);  color:var(--green);  }
+.statePaused   { background:var(--yellow-dim); color:var(--yellow); }
+.stateError    { background:var(--red-dim);    color:var(--red);    }
+.stateStopped  { background:var(--surface-3);  color:var(--text-3); }
+
+.pulseDot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--green);
+  animation: pulse-dot 2s ease infinite;
+}
+
+/* Power buttons */
+.heroActions { display:flex; align-items:center; gap:var(--s2); flex-shrink:0; }
+
+.powerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: var(--r3);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background .12s, transform .06s;
+}
+.powerBtn:active:not(:disabled) { transform:scale(.97); }
+.powerBtn:disabled { opacity:.4; cursor:not-allowed; }
+
+.powerBtnAccent {
+  background: var(--accent-dim);
+  color: var(--accent-light);
+  border-color: rgba(91,127,255,.25);
+}
+.powerBtnAccent:hover:not(:disabled) { background: rgba(91,127,255,.2); }
+
+.powerBtnStart {
+  background: var(--green-dim);
+  color: var(--green);
+  border-color: rgba(62,207,142,.2);
+}
+.powerBtnStart:hover:not(:disabled) { background:rgba(62,207,142,.2); }
+
+.powerBtnStop {
+  background: var(--red-dim);
+  color: var(--red);
+  border-color: rgba(229,83,75,.2);
+}
+.powerBtnStop:hover:not(:disabled) { background:rgba(229,83,75,.2); }
+
+.powerBtnSecondary {
+  background: var(--surface-3);
+  color: var(--text-2);
+  border-color: var(--border-2);
+}
+.powerBtnSecondary:hover:not(:disabled) { background:var(--surface-hover); color:var(--text); }
+
+.btnGhost {
+  padding: 7px 16px;
+  border-radius: var(--r3);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  transition: background .12s;
+}
+.btnGhost:hover { background:var(--surface-3); }
+
+.btnSpinner {
+  display:inline-block;
+  width:11px; height:11px;
+  border:2px solid rgba(255,255,255,.2);
+  border-top-color:currentColor;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+
+/* ── Error banner ── */
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s4) var(--s6) 0;
+  padding: var(--s3) var(--s4);
+  background: var(--red-dim);
+  border: 1px solid rgba(229,83,75,.25);
+  border-radius: var(--r3);
+  font-size: 13px;
+  color: var(--red);
+}
+
+/* ── Body ── */
+.body {
+  flex: 1;
+  padding: var(--s5) var(--s6) var(--s8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+/* ── Quick nav ── */
+.quickNav {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+
+.quickNavBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-2);
+  transition: background .12s, border-color .12s, color .12s;
+}
+.quickNavBtn:hover { background: var(--surface-2); border-color: var(--border-2); color: var(--text); }
+
+/* ── Resource cards ── */
+.resourceCards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s3);
+}
+
+.resCard {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  padding: var(--s4);
+  transition: border-color .12s;
+}
+.resCard:hover { border-color: var(--border-2); }
+
+.resIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--surface-2);
+  border-radius: var(--r2);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.resValue {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+
+.resLabel {
+  font-size: 11px;
+  color: var(--text-3);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ── Tab panel ── */
+.tabPanel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r4);
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  padding: 0 var(--s3);
+}
+
+.tab {
+  padding: 10px var(--s4);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-3);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color .12s, border-color .12s;
+  border-radius: 0;
+}
+.tab:hover { color: var(--text-2); }
+.tabActive { color: var(--accent-light) !important; border-bottom-color: var(--accent) !important; }
+
+.tabContent { padding: var(--s4) var(--s5) var(--s5); }
+
+.tabEmpty { font-size:13px; color:var(--text-3); }
+
+.propList { display:flex; flex-direction:column; }
+
+.propRow {
+  display: flex;
+  gap: var(--s8);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.propRow:last-child { border-bottom:none; }
+
+.propKey {
+  width: 150px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.propVal {
+  font-size: 13px;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.propMono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+/* ── Danger zone ── */
+.dangerZone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  background: var(--surface);
+  border: 1px solid rgba(229,83,75,.2);
+  border-radius: var(--r4);
+  padding: var(--s4) var(--s5);
+}
+
+.dangerLeft { display:flex; flex-direction:column; gap:3px; }
+
+.dangerTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.dangerDesc {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.deleteBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid rgba(229,83,75,.25);
+  border-radius: var(--r2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .12s;
+  flex-shrink: 0;
+}
+.deleteBtn:hover { background: rgba(229,83,75,.2); }
+
+/* ── Not found ── */
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s4);
+  height: 100%;
+  text-align: center;
+}
+
+.notFoundText { font-size:15px; color:var(--text-2); }
+
+.backBtn {
+  padding: 7px 16px;
+  border-radius: var(--r2);
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background .12s;
+}
+.backBtn:hover { background:var(--surface-3); color:var(--text); }

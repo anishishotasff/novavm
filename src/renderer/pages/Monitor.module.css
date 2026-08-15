@@ -1,0 +1,184 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  animation: fadeIn .18s ease;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4) var(--s6);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-3);
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: var(--r2);
+  border: 1px solid var(--border);
+  transition: background .1s, color .1s;
+}
+.backBtn:hover { background: var(--surface-3); color: var(--text-2); }
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -.02em;
+  flex: 1;
+}
+
+.liveChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--surface-3);
+  color: var(--text-3);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.liveChipOn {
+  background: var(--green-dim);
+  color: var(--green);
+}
+
+.liveDot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse-dot 2s ease infinite;
+}
+
+.offlineBanner {
+  margin: var(--s4) var(--s6) 0;
+  padding: var(--s3) var(--s4);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+/* ── Sparkline grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4);
+  padding: var(--s5) var(--s6) 0;
+}
+
+.statCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r4);
+  overflow: hidden;
+  transition: border-color .15s;
+}
+.statCard:hover { border-color: var(--border-2); }
+
+.statTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: var(--s4) var(--s4) var(--s2);
+}
+
+.statLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-3);
+}
+
+.statValue {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+
+.statUnit {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: .7;
+}
+
+.statChart {
+  padding: 0 var(--s3) var(--s3);
+}
+
+.sparkEmpty {
+  height: 48px;
+  background: var(--surface-2);
+  border-radius: var(--r2);
+  opacity: .3;
+}
+
+/* ── Detail row ── */
+.detailRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s3);
+  padding: var(--s4) var(--s6) var(--s8);
+}
+
+.detailCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  padding: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.detailLabel {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-3);
+}
+
+.gauge {
+  height: 4px;
+  background: var(--surface-3);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.gaugeFill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width .4s ease;
+  min-width: 2px;
+}
+
+.detailValue {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -.01em;
+}
+
+.notFound {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: var(--s4); height: 100%; text-align: center;
+}

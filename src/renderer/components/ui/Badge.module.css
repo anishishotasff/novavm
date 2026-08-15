@@ -1,0 +1,27 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.success  { background: rgba(76,175,130,0.15); color: #4caf82; }
+.warning  { background: rgba(240,160,75,0.15);  color: #f0a04b; }
+.danger   { background: rgba(224,92,106,0.15);  color: #e05c6a; }
+.info     { background: rgba(91,196,240,0.15);  color: #5bc4f0; }
+.primary  { background: rgba(108,143,255,0.15); color: #6c8fff; }
+.neutral  { background: rgba(139,146,165,0.15); color: #8b92a5; }
