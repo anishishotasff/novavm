@@ -1,70 +1,97 @@
 # NovaVM
 
-A multi-OS virtualization platform supporting Windows, Linux, macOS, and other guest operating systems through a unified interface.
+A multi-OS virtualization platform that lets you create and manage virtual machines running **Windows**, **Linux**, **macOS**, and other compatible operating systems — all from a single unified interface.
+
+Built with Electron + React + TypeScript.
+
+![NovaVM](https://img.shields.io/badge/NovaVM-v1.0.0-5b7fff?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+
+---
+
+## Features
+
+| Feature | Description |
+|---|---|
+| **Multi-OS Support** | Windows, Linux (Ubuntu/Debian/Fedora/Arch/Mint/Kali/openSUSE), macOS, FreeBSD |
+| **VM Console** | Live boot animation window — boot log → OS spinner → desktop screen |
+| **Snapshots** | Take, restore, and delete VM state snapshots |
+| **Resource Monitor** | Live CPU, RAM, Disk I/O, Network sparkline charts |
+| **ISO Detection** | Auto-detects OS from ISO filename and pre-fills recommended config |
+| **Import / Export** | Export VM configs as `.novavm` files, import on any host |
+| **Edit Config** | Change CPU, RAM, disk, network, firmware, security in-place |
+| **Capability Detection** | Dynamically shows only what your host actually supports |
+
+## Supported Guest OS
+
+| OS | Support |
+|---|---|
+| Windows 10 / 11 / Server | ✅ Full — UEFI, Secure Boot, vTPM |
+| Ubuntu, Debian, Fedora, Arch, Mint, Kali, openSUSE | ✅ Full — per-distro presets |
+| macOS (Sonoma / Ventura / Monterey) | ⚠️ Requires Apple Silicon host (Apple Virtualization Framework) |
+| FreeBSD / Other | ✅ Generic VM |
+
+> NovaVM never bypasses OS licensing, activation, or hardware restrictions.
 
 ## Architecture
 
 ```
 src/
-├── shared/               # OS-independent types & OS profiles (shared by main + renderer)
-│   ├── types.ts          # GuestConfig, VirtualMachine, CapabilityManifest, etc.
-│   └── osProfiles.ts     # Per-OS recommended presets, display names, distro lists
+├── main/                  # Electron main process
+│   ├── backends/          # Pluggable virtualization backend
+│   ├── capabilities/      # Host capability detection
+│   ├── console/           # VM console window (per-OS boot animation)
+│   ├── iso/               # ISO filename-based OS detection
+│   ├── stats/             # Live resource stats engine
+│   └── store/             # JSON-backed VM + snapshot persistence
 │
-├── main/                 # Electron main process
-│   ├── main.ts           # App lifecycle + IPC handlers
-│   ├── preload.ts        # Context bridge (novavm API)
-│   ├── backends/         # Pluggable virtualization backend interface
-│   ├── capabilities/     # Host capability detection (per-OS support, features)
-│   ├── iso/              # ISO filename-based OS detection
-│   └── store/            # JSON-backed VM persistence
+├── renderer/              # React UI
+│   ├── pages/
+│   │   ├── Dashboard      # VM library grid
+│   │   ├── CreateVM       # 3-step wizard: OS → Hardware → Review
+│   │   ├── VMDetail       # Controls + quick-nav + config tabs
+│   │   ├── Monitor        # Live sparkline resource monitor
+│   │   ├── Snapshots      # Snapshot management
+│   │   ├── EditVM         # In-place config editor
+│   │   └── Settings       # Capability report + About
+│   └── components/
+│       ├── layout/        # AppShell, Sidebar, TitleBar
+│       ├── ui/            # Button, Badge, OSIcon
+│       └── wizard/        # OSSelector, HardwareForm, ReviewStep
 │
-└── renderer/             # React + TypeScript UI
-    ├── App.tsx            # Router
-    ├── pages/
-    │   ├── Dashboard      # VM library grid
-    │   ├── CreateVM       # 3-step wizard: OS → Hardware → Review
-    │   ├── VMDetail       # VM controls + config + delete
-    │   └── Settings       # Capability report + macOS restrictions
-    ├── components/
-    │   ├── layout/        # AppShell, Sidebar, TitleBar
-    │   ├── ui/            # Button, Badge, OSIcon
-    │   └── wizard/        # OSSelector, HardwareForm, ReviewStep
-    ├── hooks/             # useNovaVM (IPC bridge + store updates)
-    └── store/             # Zustand global state
+└── shared/                # Types + OS profiles (shared main ↔ renderer)
 ```
 
-## Guest OS Support
-
-| Guest OS | Support |
-|---|---|
-| Windows 10 / 11 / Server | Full (UEFI, Secure Boot, vTPM, all virtual hardware) |
-| Linux (Ubuntu/Debian/Fedora/Arch/Mint/Kali/openSUSE/Other) | Full with per-distro recommended presets |
-| macOS | Available only on Apple Silicon hosts via Apple Virtualization Framework |
-| Other (FreeBSD, BSD, etc.) | Generic VM, user-supplied ISO |
-
-NovaVM respects all OS licensing requirements and does not bypass any security mechanisms.
-
-## Development
+## Getting Started
 
 ```bash
 # Install dependencies
 npm install
 
-# Build renderer
-npm run build:renderer
+# Build and run
+npm run build
+npm run electron
 
-# Build main process
-npm run build:main
-
-# Start in development mode (run renderer dev server first)
-npm run dev:renderer   # in one terminal
-npm run electron       # in another terminal after build
+# Build Windows installer (.exe)
+npm run dist:win
 ```
 
-## Key Design Decisions
+## Build Output
 
-- **OS-independent GuestConfig model** — one config schema for all guest OS types
-- **Pluggable backend interface** — Windows Hypervisor Platform, Apple Virtualization Framework, future backends isolated behind `IVirtualizationBackend`
-- **Dynamic capability detection** — UI reflects only what the current host actually supports
-- **macOS isolation** — macOS backend code is fully isolated; its absence never affects Windows/Linux VM operations
-- **No hard-coded distro list** — "Other Linux" / "Other" allow arbitrary compatible ISOs
+| Command | Output |
+|---|---|
+| `npm run dist:win` | `release/` — NSIS installer + portable EXE |
+| `npm run build` | `dist/` — compiled main + renderer |
+
+## Tech Stack
+
+- **Electron** 28 — desktop shell
+- **React** 18 + **TypeScript** 5 — UI
+- **Vite** 5 — renderer bundler
+- **Zustand** — state management
+- **electron-builder** — packaging
+
+---
+
+> NovaVM supports multiple operating systems where the host hardware, virtualization backend, guest architecture, and applicable licensing requirements allow it.
